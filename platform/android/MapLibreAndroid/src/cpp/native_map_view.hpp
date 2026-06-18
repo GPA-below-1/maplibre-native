@@ -45,6 +45,10 @@ class NativeMapView : public MapObserver {
 public:
     static constexpr auto Name() { return "org/maplibre/android/maps/NativeMapView"; };
 
+    // Movin C-API accessors (plan §5.2 — added by movin/active-line-api fork).
+    mbgl::Map& getMap() { return *map; }
+    AndroidRendererFrontend& getRendererFrontend() { return *rendererFrontend; }
+
     static void registerNative(jni::JNIEnv&);
 
     NativeMapView(jni::JNIEnv&,
